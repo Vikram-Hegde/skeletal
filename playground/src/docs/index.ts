@@ -10,12 +10,14 @@ import { fieldDoc } from "@/docs/components/field";
 import { drawerDoc } from "@/docs/components/drawer";
 import { iconDoc } from "@/docs/components/icon";
 import { menuDoc } from "@/docs/components/menu";
+import { menubarDoc } from "@/docs/components/menubar";
 import { radioDoc } from "@/docs/components/radio";
 import { selectDoc } from "@/docs/components/select";
 import { skeletonDoc } from "@/docs/components/skeleton";
 import { spinnerDoc } from "@/docs/components/spinner";
 import { scrollAreaDoc } from "@/docs/components/scroll-area";
 import { popoverDoc } from "@/docs/components/popover";
+import { previewCardDoc } from "@/docs/components/preview-card";
 import { switchDoc } from "@/docs/components/switch";
 import { tooltipDoc } from "@/docs/components/tooltip";
 import { apiProps } from "@/docs/generated/api.generated";
@@ -45,6 +47,7 @@ const RAW_DOCS: [Doc, ...Doc[]] = [
   comboboxDoc,
   commandPaletteDoc,
   menuDoc,
+  menubarDoc,
   selectDoc,
   checkboxDoc,
   radioDoc,
@@ -53,6 +56,7 @@ const RAW_DOCS: [Doc, ...Doc[]] = [
   spinnerDoc,
   tooltipDoc,
   popoverDoc,
+  previewCardDoc,
   scrollAreaDoc,
   stackDoc,
   boxDoc,

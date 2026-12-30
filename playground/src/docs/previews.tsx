@@ -184,6 +184,38 @@ export const PREVIEWS: Record<string, ReactNode> = {
     </div>
   ),
 
+  menubar: (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: "1.875cqw",
+      }}
+    >
+      <div
+        className="pv-surface"
+        style={{ display: "flex", gap: "2.5cqw", padding: "1.25cqw 1.875cqw" }}
+      >
+        <span style={{ fontSize: "3.75cqw", color: "var(--docs-accent)", fontWeight: 500 }}>
+          File
+        </span>
+        <span style={{ fontSize: "3.75cqw", color: "var(--docs-text)" }}>Edit</span>
+        <span style={{ fontSize: "3.75cqw", color: "var(--docs-text)" }}>View</span>
+      </div>
+      <div className="pv-surface" style={{ width: "42.5cqw", padding: "1.875cqw" }}>
+        <div
+          className="pv-menu-item"
+          style={{ background: "var(--docs-accent-soft)", color: "var(--docs-accent)" }}
+        >
+          New
+        </div>
+        <div className="pv-menu-item">Open</div>
+        <div className="pv-menu-item">Save</div>
+      </div>
+    </div>
+  ),
+
   tooltip: (
     <div
       style={{
@@ -230,6 +262,62 @@ export const PREVIEWS: Record<string, ReactNode> = {
         />
       </div>
       <Button size="sm">View notifications</Button>
+    </div>
+  ),
+
+  "preview-card": (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: "2.5cqw",
+      }}
+    >
+      <div
+        className="pv-surface"
+        style={{
+          width: "72cqw",
+          display: "flex",
+          alignItems: "center",
+          gap: "2.5cqw",
+          padding: "3.125cqw 3.75cqw",
+        }}
+      >
+        <div
+          className="pv-chip"
+          style={{
+            inlineSize: "22cqw",
+            blockSize: "16cqw",
+            flexShrink: 0,
+            background: "var(--docs-accent-soft)",
+          }}
+        />
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "1.5cqw",
+            flex: 1,
+            minWidth: 0,
+          }}
+        >
+          <div className="pv-line pv-line--title" style={{ width: "65%" }} />
+          <div className="pv-line" style={{ width: "100%" }} />
+          <div className="pv-line" style={{ width: "80%" }} />
+        </div>
+      </div>
+      <span
+        style={{
+          fontSize: "3.75cqw",
+          color: "var(--docs-text)",
+          textDecoration: "underline",
+          textDecorationColor: "var(--docs-muted)",
+          textUnderlineOffset: "0.25em",
+        }}
+      >
+        typography
+      </span>
     </div>
   ),
 

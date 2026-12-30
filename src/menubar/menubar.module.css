@@ -1,0 +1,24 @@
+@layer skeletal {
+  .menubar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.125rem;
+    padding: 0.25rem;
+    border: 1px solid var(--sk-border);
+    border-radius: var(--sk-radius);
+    background-color: var(--sk-card);
+    color: var(--sk-card-foreground);
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+    }
+  }
+
+  .menubar__trigger[data-popup-open] {
+    --_button-bg: var(--sk-accent);
+    --_button-fg: var(--sk-accent-foreground);
+  }
+}

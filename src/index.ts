@@ -156,6 +156,8 @@ export type {
   MenuViewportProps,
 } from "@skeletal/menu";
 export { Menu } from "@skeletal/menu";
+export type { MenubarProps, MenubarTriggerProps } from "@skeletal/menubar";
+export { Menubar } from "@skeletal/menubar";
 export type {
   RadioGroupProps,
   RadioIndicatorProps,
@@ -213,6 +215,18 @@ export type {
   PopoverViewportProps,
 } from "@skeletal/popover";
 export { Popover } from "@skeletal/popover";
+export type {
+  PreviewCardArrowProps,
+  PreviewCardBackdropProps,
+  PreviewCardHandle,
+  PreviewCardPortalProps,
+  PreviewCardPositionerProps,
+  PreviewCardPopupProps,
+  PreviewCardProps,
+  PreviewCardTriggerProps,
+  PreviewCardViewportProps,
+} from "@skeletal/preview-card";
+export { PreviewCard } from "@skeletal/preview-card";
 export type {
   TooltipArrowProps,
   TooltipHandle,
