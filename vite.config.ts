@@ -35,8 +35,8 @@ const visualProvider = wsEndpoint
   : playwright();
 
 export default defineConfig({
-  // GitHub Pages project site: served at vikram-hegde.github.io/skeletal/.
-  // (The custom domain skeletal.vikram.wiki root deploy would use "/" instead.)
+  // GitHub Pages project site: served at vikram-hegde.github.io/skeletal/
+  // (custom domain root hosting would use "/" instead).
   base: "/skeletal/",
   root: "./playground",
   plugins: [
