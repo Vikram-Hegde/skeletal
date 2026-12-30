@@ -128,13 +128,15 @@ export const collapsibleDoc: Doc = {
       name: "disabled",
       type: "boolean",
       default: "false",
-      description: "Ignores user interaction on the trigger.",
+      description:
+        "Ignores user interaction and reflects data-disabled on the trigger (also when disabled is passed directly to the trigger).",
     },
     {
       name: "Trigger",
       type: "ButtonProps",
       default: "variant='outline'",
-      description: "Reuses Button; accepts variant, size, fullWidth. The chevron is appended automatically.",
+      description:
+        "Reuses Button; accepts variant, size, fullWidth, and disabled. The chevron is appended automatically.",
     },
     {
       name: "Panel.keepMounted",

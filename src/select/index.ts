@@ -1,7 +1,11 @@
 import { SelectArrow } from "./select-arrow";
 import { SelectBackdrop } from "./select-backdrop";
+import { SelectClear } from "./select-clear";
+import { SelectEmpty } from "./select-empty";
+import { SelectFilterProvider } from "./select-filter-provider";
 import { SelectGroup } from "./select-group";
 import { SelectGroupLabel } from "./select-group-label";
+import { SelectInput } from "./select-input";
 import { SelectItem } from "./select-item";
 import { SelectItemIndicator } from "./select-item-indicator";
 import { SelectItemText } from "./select-item-text";
@@ -85,12 +89,20 @@ export const Select = {
   Group: SelectGroup,
   GroupLabel: SelectGroupLabel,
   Separator: SelectSeparator,
+  FilterProvider: SelectFilterProvider,
+  Input: SelectInput,
+  Clear: SelectClear,
+  Empty: SelectEmpty,
 };
 
 export type { SelectArrowProps } from "./select-arrow";
 export type { SelectBackdropProps } from "./select-backdrop";
+export type { SelectClearProps } from "./select-clear";
+export type { SelectEmptyProps } from "./select-empty";
+export type { SelectFilterProviderProps } from "./select-filter-provider";
 export type { SelectGroupProps } from "./select-group";
 export type { SelectGroupLabelProps } from "./select-group-label";
+export type { SelectInputProps } from "./select-input";
 export type { SelectItemProps } from "./select-item";
 export type { SelectItemIndicatorProps } from "./select-item-indicator";
 export type { SelectItemTextProps } from "./select-item-text";

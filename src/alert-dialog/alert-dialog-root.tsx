@@ -11,8 +11,8 @@ import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
  * that require a decision.
  *
  * All Base UI root props are supported: `open`, `defaultOpen`,
- * `onOpenChange`, `onOpenChangeComplete`, `actionsRef`, `handle`, and
- * `triggerId`.
+ * `onOpenChange`, `onOpenChangeComplete`, `actionsRef`, `handle`, `triggerId`,
+ * and `defaultTriggerId`.
  */
 export interface AlertDialogProps<Payload = unknown> extends AlertDialogRootProps<Payload> {}
 

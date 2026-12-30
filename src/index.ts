@@ -167,8 +167,12 @@ export { Radio } from "@skeletal/radio";
 export type {
   SelectArrowProps,
   SelectBackdropProps,
+  SelectClearProps,
+  SelectEmptyProps,
+  SelectFilterProviderProps,
   SelectGroupLabelProps,
   SelectGroupProps,
+  SelectInputProps,
   SelectItemIndicatorProps,
   SelectItemProps,
   SelectItemTextProps,

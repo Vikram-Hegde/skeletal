@@ -29,6 +29,11 @@
     &[data-swiping] {
       transition: none;
     }
+
+    /* Match the popup: scale the closing fade by the swipe release strength. */
+    &[data-ending-style] {
+      transition-duration: calc(var(--drawer-swipe-strength) * 200ms);
+    }
   }
 
   .drawer__viewport {

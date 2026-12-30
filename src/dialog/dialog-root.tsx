@@ -6,7 +6,7 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog";
  *
  * All Base UI root props are supported: `open`, `defaultOpen`, `modal`,
  * `onOpenChange`, `onOpenChangeComplete`, `disablePointerDismissal`,
- * `actionsRef`, `handle`, and `triggerId`.
+ * `actionsRef`, `handle`, `triggerId`, and `defaultTriggerId`.
  *
  * Use `open` + `onOpenChange` to control the dialog; otherwise it is
  * uncontrolled. `modal` accepts `true`, `'trap-focus'`, or `false`.

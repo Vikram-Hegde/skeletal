@@ -14,6 +14,10 @@ import styles from "./collapsible.module.css";
  * plus the collapsible-trigger props from Base UI. A chevron is appended after
  * the children and rotates when the panel is open, so pass only the label.
  *
+ * Disabling either the `Collapsible.Root` or the trigger itself ignores
+ * interaction and reflects `data-disabled` on the trigger element (so the
+ * `Button` disabled styling applies automatically).
+ *
  * Defaults to the `outline` variant. Use `fullWidth` for accordion-style
  * stacked headers, where the chevron sits at the trailing edge.
  *

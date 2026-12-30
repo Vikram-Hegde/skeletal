@@ -9,12 +9,15 @@ import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
  * pointer moves to it (within `timeout` ms) instead of re-waiting the full
  * hover `delay`.
  *
- * @default delay = 600 (on each trigger)
- * @default closeDelay = 0 (on each trigger)
- * @default timeout = 300
+ * `delay` and `closeDelay` on the provider set group-wide defaults for its
+ * triggers; each trigger can still override them with its own props.
+ *
+ * @default delay = 600 (on each trigger unless set on the provider)
+ * @default closeDelay = 0 (on each trigger unless set on the provider)
+ * @default timeout = 400
  */
 export interface TooltipProviderProps extends BaseTooltipProviderProps {}
 
-export function TooltipProvider({ timeout = 300, ...props }: TooltipProviderProps) {
+export function TooltipProvider({ timeout = 400, ...props }: TooltipProviderProps) {
   return <BaseTooltip.Provider timeout={timeout} {...props} />;
 }

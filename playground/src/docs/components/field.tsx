@@ -222,21 +222,28 @@ export const fieldDoc: Doc = {
       type: "compound part",
       default: "—",
       description:
-        "An accessible <label> automatically associated with the control. Pass nativeLabel={false} when wrapping a non-label control (e.g. a Select.Trigger).",
+        "An accessible <label> automatically associated with the control. The rendered id (including custom render elements) is registered with the field. Pass nativeLabel={false} when wrapping a non-label control (e.g. a Select.Trigger).",
+    },
+    {
+      name: "Field.Label.nativeLabel",
+      type: "boolean",
+      default: "true",
+      description:
+        "Whether Field.Label renders a native <label>. Set to false when the rendered element is not a label (e.g. a button trigger) to avoid inheriting label hover/click behavior.",
     },
     {
       name: "Field.Description",
       type: "compound part",
       default: "—",
       description:
-        "Helper text shown beneath the label. Use it to clarify the expected format or purpose of the field.",
+        "Helper text shown beneath the label; its rendered id is registered with the field so it is exposed via aria-describedby. Use it to clarify the expected format or purpose.",
     },
     {
       name: "Field.Error",
       type: "compound part",
       default: "—",
       description:
-        "An error message revealed when validation fails. Use the match prop to control visibility (e.g. match={true} to force it).",
+        "An error message revealed when validation fails; its rendered id is registered with the field while shown. Use the match prop to control visibility (e.g. match={true} to force it).",
     },
     {
       name: "Input",

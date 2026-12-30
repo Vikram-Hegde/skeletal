@@ -57,6 +57,10 @@
     max-inline-size: var(--available-width);
     max-block-size: var(--available-height);
 
+    &[data-instant] {
+      transition: none;
+    }
+
     @media (prefers-reduced-motion: no-preference) {
       transition-property: top, left, right, bottom, transform;
       transition-duration: 200ms;
@@ -165,6 +169,11 @@
       inline-size: var(--popup-width, auto);
       translate: 0;
       opacity: 1;
+    }
+
+    &[data-instant] [data-current],
+    &[data-instant] [data-previous] {
+      transition: none;
     }
 
     @media (prefers-reduced-motion: no-preference) {

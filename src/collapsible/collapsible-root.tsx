@@ -10,7 +10,8 @@ import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
  *
  * All Base UI root props are supported: `open`, `defaultOpen`,
  * `onOpenChange`, `disabled`, and `render`. Use `open` + `onOpenChange` to
- * control the panel; otherwise it is uncontrolled.
+ * control the panel; otherwise it is uncontrolled. `disabled` ignores user
+ * interaction and is reflected as `data-disabled` on the trigger.
  *
  * @default defaultOpen = false
  * @default disabled = false

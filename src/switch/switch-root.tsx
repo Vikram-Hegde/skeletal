@@ -52,7 +52,9 @@ import { SwitchThumb } from "./switch-thumb";
  * switch is wrapped in Base UI's `Field.Root`. Label it with an enclosing
  * `<label>` and lay the pair out with a layout primitive — e.g.
  * `<Cluster as="label" space="0.5rem">` — since the system never styles
- * consumer-written markup.
+ * consumer-written markup. An `aria-label` set on the rendered element takes
+ * precedence over associated labels; for sibling labels (`htmlFor`/`id`), pass
+ * `nativeButton` and `render={<button />}`.
  */
 export interface SwitchProps extends BaseSwitchRootProps {}
 

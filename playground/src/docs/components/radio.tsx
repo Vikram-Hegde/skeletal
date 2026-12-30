@@ -24,6 +24,12 @@ function ControlledRadioGroup() {
         </Radio.Root>
         Enterprise
       </Cluster>
+      <Cluster as="label" space="0.5rem">
+        <Radio.Root value="legacy" disabled>
+          <Radio.Indicator />
+        </Radio.Root>
+        Legacy (disabled)
+      </Cluster>
     </Radio.Group>
   );
 }
@@ -73,16 +79,7 @@ export const radioDoc: Doc = {
   <Cluster as="label" space="0.5rem"><Radio.Root value="pro" /> Pro</Cluster>
   <Cluster as="label" space="0.5rem"><Radio.Root value="legacy" disabled /> Legacy</Cluster>
 </Radio.Group>`,
-      demo: (
-        <>
-          <ControlledRadioGroup />
-          <br />
-          <Cluster as="label" space="0.5rem">
-            <Radio.Root value="legacy" disabled />
-            Legacy (disabled)
-          </Cluster>
-        </>
-      ),
+      demo: <ControlledRadioGroup />,
     },
     {
       title: "With form libraries",
@@ -140,7 +137,14 @@ export const radioDoc: Doc = {
       type: "boolean",
       default: "false",
       description:
-        "Settable on both Group and Root; required participates in native validation.",
+        "Settable on both Group and Root; required participates in native validation. Disabling the group removes it from the tab order, and a disabled checked radio is skipped for the group's tab stop.",
+    },
+    {
+      name: "aria-label / nativeButton",
+      type: "string / boolean",
+      default: "false (nativeButton)",
+      description:
+        "Label each option with an enclosing <label> or Field.Label; an aria-label on the rendered element takes precedence over associated labels. For sibling labels (htmlFor/id), pass nativeButton and render={<button />}.",
     },
     {
       name: "Group.inputRef",

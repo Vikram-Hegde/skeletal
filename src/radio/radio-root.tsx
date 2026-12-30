@@ -33,6 +33,11 @@ import { RadioIndicator } from "./radio-indicator";
  *   `field.handleChange`). **Formisch** / uncontrolled forms — just set the
  *   group's `name`; the selected radio's hidden input submits natively.
  *
+ * Label each option with an enclosing `<label>` (or `Field.Label`). An
+ * `aria-label` set on the rendered element takes precedence over associated
+ * labels. For sibling labels (`htmlFor`/`id`), pass `nativeButton` and
+ * `render={<button />}` so the control is a real button.
+ *
  * Validation styling (`data-invalid`, `data-valid`, ...) activates when the
  * radio is wrapped in Base UI's `Field.Root`.
  */

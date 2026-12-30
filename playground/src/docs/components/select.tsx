@@ -1,4 +1,4 @@
-import { Check } from "@phosphor-icons/react";
+import { Check, X } from "@phosphor-icons/react";
 import { Icon, Select } from "@skeletal";
 import { useState } from "react";
 import type { Doc } from "@/docs/types";
@@ -124,6 +124,56 @@ function MultiSelect() {
   );
 }
 
+const countries = [
+  { value: "ar", label: "Argentina" },
+  { value: "au", label: "Australia" },
+  { value: "br", label: "Brazil" },
+  { value: "ca", label: "Canada" },
+  { value: "fr", label: "France" },
+  { value: "de", label: "Germany" },
+  { value: "in", label: "India" },
+  { value: "jp", label: "Japan" },
+  { value: "mx", label: "Mexico" },
+  { value: "nl", label: "Netherlands" },
+  { value: "es", label: "Spain" },
+  { value: "gb", label: "United Kingdom" },
+];
+
+function FilterableSelect() {
+  const [value, setValue] = useState<string | null>(null);
+  return (
+    <Select.FilterProvider>
+      <Select.Root items={countries} value={value} onValueChange={setValue}>
+        <Select.Label>Country</Select.Label>
+        <Select.Trigger>
+          <Select.Value placeholder="Select country" />
+        </Select.Trigger>
+        <Select.Portal>
+          <Select.Positioner alignItemWithTrigger={false}>
+            <Select.Popup>
+              <Select.Input aria-label="Filter countries" placeholder="Filter countries" />
+              <Select.Clear aria-label="Clear filter">
+                <Icon name={X} size={12} />
+              </Select.Clear>
+              <Select.Empty>No countries found.</Select.Empty>
+              <Select.List>
+                {countries.map((country) => (
+                  <Select.Item key={country.value} value={country.value}>
+                    <Select.ItemIndicator>
+                      <Icon name={Check} size={14} />
+                    </Select.ItemIndicator>
+                    <Select.ItemText>{country.label}</Select.ItemText>
+                  </Select.Item>
+                ))}
+              </Select.List>
+            </Select.Popup>
+          </Select.Positioner>
+        </Select.Portal>
+      </Select.Root>
+    </Select.FilterProvider>
+  );
+}
+
 function FloatingSelect() {
   return (
     <Select.Root defaultValue="dark" modal={false}>
@@ -166,7 +216,7 @@ export const selectDoc: Doc = {
   group: "Components",
   name: "Select",
   blurb:
-    "A form control for choosing a predefined value from a dropdown. Assemble parts as Select.Root, .Label, .Trigger, .Value, .Portal, .Positioner, .Popup, .List, .Item, plus groups and scroll arrows. The trigger owns its chevron.",
+    "A form control for choosing a predefined value from a dropdown. Assemble parts as Select.Root, .Label, .Trigger, .Value, .Portal, .Positioner, .Popup, .List, .Item, plus groups, scroll arrows, and FilterProvider/.Input/.Clear/.Empty for filtering. The trigger owns its chevron.",
   examples: [
     {
       title: "Basic",
@@ -258,6 +308,39 @@ export const selectDoc: Doc = {
       demo: <MultiSelect />,
     },
     {
+      title: "Filterable",
+      code: `<Select.FilterProvider>
+  <Select.Root items={countries} value={value} onValueChange={setValue}>
+    <Select.Label>Country</Select.Label>
+    <Select.Trigger>
+      <Select.Value placeholder="Select country" />
+    </Select.Trigger>
+    <Select.Portal>
+      <Select.Positioner alignItemWithTrigger={false}>
+        <Select.Popup>
+          <Select.Input aria-label="Filter countries" placeholder="Filter countries" />
+          <Select.Clear aria-label="Clear filter">
+            <Icon name={X} size={12} />
+          </Select.Clear>
+          <Select.Empty>No countries found.</Select.Empty>
+          <Select.List>
+            {countries.map((country) => (
+              <Select.Item key={country.value} value={country.value}>
+                <Select.ItemIndicator>
+                  <Icon name={Check} size={14} />
+                </Select.ItemIndicator>
+                <Select.ItemText>{country.label}</Select.ItemText>
+              </Select.Item>
+            ))}
+          </Select.List>
+        </Select.Popup>
+      </Select.Positioner>
+    </Select.Portal>
+  </Select.Root>
+</Select.FilterProvider>`,
+      demo: <FilterableSelect />,
+    },
+    {
       title: "Floating popup",
       code: `<Select.Root defaultValue="dark" modal={false}>
   <Select.Label>Alignment</Select.Label>
@@ -343,6 +426,20 @@ export const selectDoc: Doc = {
       type: "boolean",
       default: "false",
       description: "Keep the indicator element in the DOM when not selected.",
+    },
+    {
+      name: "FilterProvider",
+      type: "SelectFilterProviderProps",
+      default: "—",
+      description:
+        "Wraps Root to enable filtering. Props: filter, autoHighlight, locale, value / defaultValue, onValueChange.",
+    },
+    {
+      name: "Input / Clear / Empty",
+      type: "HTMLAttributes",
+      default: "—",
+      description:
+        "Filter field inside Popup, its clear button (shown while text exists), and the no-results message.",
     },
   ],
 };

@@ -14,8 +14,9 @@ import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
  * accessible trigger name (`aria-label`).
  *
  * `disableHoverablePopup` (`@default false`) keeps the tooltip from staying
- * open when the pointer moves onto the popup itself — enable it for an
- * interactive popup.
+ * open when the pointer moves onto the popup itself. Leave it `false` if users
+ * should be able to hover the tooltip content; enable it to dismiss the
+ * tooltip as soon as the pointer leaves the trigger.
  *
  * `trackCursorAxis` (`@default 'none'`) makes the popup follow the cursor
  * along the given axis ('x' | 'y' | 'both') instead of anchoring to the

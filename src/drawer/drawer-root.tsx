@@ -30,8 +30,10 @@ const SIDE_TO_SWIPE_DIRECTION: Record<DrawerSide, "up" | "down" | "left" | "righ
  * The root of the drawer, grouping all parts together. Renders no DOM element.
  *
  * All Base UI root props are supported: `open`, `defaultOpen`, `modal`,
- * `onOpenChange`, `onOpenChangeComplete`, `actionsRef`, `handle`,
- * `triggerId`, `snapPoints`, and `swipeDirection`.
+ * `onOpenChange`, `onOpenChangeComplete`, `disablePointerDismissal`,
+ * `actionsRef`, `handle`, `triggerId`, `defaultTriggerId`, `swipeDirection`,
+ * `snapPoints`, `defaultSnapPoint`, `snapPoint`, `onSnapPointChange`, and
+ * `snapToSequentialPoints`.
  *
  * `side` picks which edge the drawer slides from and is the recommended way to
  * position it — it maps to `swipeDirection` under the hood. Pass

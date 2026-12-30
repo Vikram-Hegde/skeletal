@@ -13,7 +13,6 @@
 
 @layer skeletal {
   .input {
-    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     inline-size: 15rem;

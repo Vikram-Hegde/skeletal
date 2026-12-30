@@ -31,6 +31,10 @@ import styles from "./radio.module.css";
  *
  * Label the group accessibly with `aria-labelledby` or by wrapping in Base
  * UI's `Fieldset.Root`.
+ *
+ * The group owns the keyboard tab stop: disabling the group removes it from
+ * the tab order, and a disabled checked radio is skipped so Tab lands on the
+ * next enabled radio.
  */
 export interface RadioGroupProps<Value = unknown> extends BaseRadioGroupProps<Value> {}
 

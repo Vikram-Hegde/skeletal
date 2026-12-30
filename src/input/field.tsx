@@ -21,21 +21,30 @@ export interface FieldRootProps extends BaseFieldRootProps {}
 
 /**
  * An accessible label automatically associated with the field's control.
- * Wraps Base UI's `Field.Label`. All props are optional.
+ * Wraps Base UI's `Field.Label`, so all Base UI props work, including
+ * `nativeLabel` (`true` by default — set it to `false` when rendering a
+ * non-`<label>` element such as a trigger button). The id of the rendered
+ * element (even via a custom `render`) is registered with the field so the
+ * control stays labelled correctly.
+ *
+ * All props are optional.
  */
 export interface FieldLabelProps extends BaseFieldLabelProps {}
 
 /**
  * Helper text shown beneath the label, before the control. Use it to clarify
- * the expected format or purpose. Wraps Base UI's `Field.Description`. All
- * props are optional.
+ * the expected format or purpose. Wraps Base UI's `Field.Description`; the id
+ * of the rendered element is registered with the field so it is exposed via
+ * `aria-describedby`. All props are optional.
  */
 export interface FieldDescriptionProps extends BaseFieldDescriptionProps {}
 
 /**
  * An error message revealed when the field fails validation (driven by the
  * field's `ValidityState`). Wraps Base UI's `Field.Error`, so its `match` prop
- * controls visibility. All props are optional.
+ * controls visibility. The id of the rendered element is registered with the
+ * field so it is exposed via `aria-describedby` while shown. All props are
+ * optional.
  */
 export interface FieldErrorProps extends BaseFieldErrorProps {}
 

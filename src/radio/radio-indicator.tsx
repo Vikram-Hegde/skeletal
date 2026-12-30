@@ -5,9 +5,9 @@ import styles from "./radio.module.css";
 
 /**
  * The dot shown when the radio is selected. Renders a `<span>` whose `::before`
- * draws a circle tinted with the root's foreground color — pass `children` or
- * `render` to draw something else instead. Unmounts while unchecked unless
- * `keepMounted` is set. Animates in/out via `data-starting-style` /
+ * draws a circle tinted with the root's foreground color. Unmounts while
+ * unchecked unless `keepMounted` is set (when kept mounted, `data-unchecked`
+ * hides the dot). Animates in/out via `data-starting-style` /
  * `data-ending-style`.
  *
  * @default keepMounted = false

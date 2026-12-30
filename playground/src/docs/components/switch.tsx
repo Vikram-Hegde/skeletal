@@ -115,5 +115,12 @@ export const switchDoc: Doc = {
       default: "—",
       description: "Ref to the hidden input — hand this to field.ref in react-hook-form.",
     },
+    {
+      name: "aria-label / nativeButton",
+      type: "string / boolean",
+      default: "false (nativeButton)",
+      description:
+        "Label with an enclosing <label> or Field.Label; an aria-label on the rendered element takes precedence over associated labels. For sibling labels (htmlFor/id), pass nativeButton and render={<button />}.",
+    },
   ],
 };

@@ -61,6 +61,12 @@
       opacity: 0;
     }
 
+    /* Keyboard presses, arrow-key navigation and Escape mark the open/close
+       instant: skip the transition so the menu snaps into place. */
+    &[data-instant] {
+      transition: none;
+    }
+
     @media (prefers-reduced-motion: no-preference) {
       transition:
         scale 150ms var(--sk-ease-out),

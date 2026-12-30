@@ -281,6 +281,10 @@
       opacity: 0;
     }
 
+    &[data-instant] {
+      transition: none;
+    }
+
     @media (prefers-reduced-motion: no-preference) {
       transition:
         scale 150ms var(--sk-ease-out),

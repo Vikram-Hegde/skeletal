@@ -116,11 +116,76 @@
       min-inline-size: max(calc(var(--anchor-width) + 1.75rem), 13rem);
     }
 
+    &[data-instant] {
+      transition: none;
+    }
+
     @media (prefers-reduced-motion: no-preference) {
       transition:
         scale 150ms var(--sk-ease-out),
         opacity 150ms var(--sk-ease-out);
     }
+  }
+
+  .select__input {
+    inline-size: 100%;
+    min-block-size: 2.25rem;
+    padding-block: 0.375rem;
+    padding-inline: 0.625rem 2.25rem;
+    border: none;
+    border-block-end: 1px solid var(--sk-border);
+    border-radius: 0;
+    background: transparent;
+    color: var(--sk-foreground);
+    font-family: inherit;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    outline: 2px solid transparent;
+
+    &::placeholder {
+      color: var(--sk-muted-foreground);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--sk-ring);
+      outline-offset: -2px;
+    }
+  }
+
+  .select__clear {
+    position: absolute;
+    inset-block-start: calc(0.5rem + 1px);
+    inset-inline-end: calc(0.5rem + 1px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    padding: 0;
+    border: none;
+    border-radius: var(--sk-radius);
+    background: transparent;
+    color: var(--sk-muted-foreground);
+    cursor: pointer;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--sk-foreground);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--sk-ring);
+      outline-offset: -2px;
+    }
+  }
+
+  .select__empty {
+    padding-block: 0.75rem;
+    padding-inline: 0.625rem;
+    color: var(--sk-muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.25;
   }
 
   .select__list {
@@ -131,6 +196,13 @@
        the only edge inset — block padding here would make the vertical gutter
        double the horizontal one. */
     scroll-padding-block: 1.5rem;
+  }
+
+  /* A filterable popup reserves space for its input (2.25rem) and leaves the
+     list scrolling within the remaining viewport space. */
+  .select__popup:has(.select__input) .select__list {
+    max-block-size: min(16rem, calc(var(--available-height) - 2.0625rem));
+    scroll-padding-block: 0.25rem;
   }
 
   .select__item {
@@ -199,6 +271,12 @@
 
   .select__group {
     display: contents;
+  }
+
+  /* Filtering hides non-matching groups with the `hidden` attribute; keep it
+     honored despite `display: contents`. */
+  .select__group[hidden] {
+    display: none;
   }
 
   .select__group-label {

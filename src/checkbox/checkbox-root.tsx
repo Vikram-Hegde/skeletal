@@ -46,6 +46,11 @@ import { CheckboxIndicator } from "./checkbox-indicator";
  * - **Formisch** / uncontrolled forms — just pass `name`; the hidden input
  *   submits `value` (or `"on"`) when checked, exactly like a native checkbox.
  *
+ * Label it with an enclosing `<label>` (or `Field.Label`). An `aria-label` set
+ * on the rendered element takes precedence over associated labels. For sibling
+ * labels (`htmlFor`/`id`), pass `nativeButton` and `render={<button />}` so
+ * the control is a real button.
+ *
  * Validation styling (`data-invalid`, `data-valid`, ...) activates when the
  * checkbox is wrapped in Base UI's `Field.Root`.
  */

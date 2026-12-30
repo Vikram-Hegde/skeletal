@@ -161,7 +161,7 @@ export const tooltipDoc: Doc = {
     {
       name: "Provider",
       type: "{ delay?, closeDelay?, timeout? }",
-      default: "timeout=300",
+      default: "timeout=400",
       description: "Shares delay between tooltips so adjacent ones open instantly.",
     },
     {

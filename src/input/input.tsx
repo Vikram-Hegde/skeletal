@@ -21,12 +21,13 @@ export type InputSize = "sm" | "md" | "lg";
  * element, `value`/`defaultValue`/`onValueChange` for controlled usage,
  * `className`, `disabled`, etc.
  *
- * It is designed to live inside Base UI's `Field` (`Field.Root`,
- * `Field.Label`, `Field.Description`, `Field.Error`, `Field.Control`). When it
- * is, it automatically reflects validation state via `data-valid`,
- * `data-invalid`, `data-filled`, `data-touched`, `data-dirty`, and `data-focused`
- * attributes set by Base UI — so the border and ring restyle themselves with no
- * extra wiring. The same styling works standalone (unwrapped) too.
+ * It is designed to live inside `Field` (`Field.Root`, `Field.Label`,
+ * `Field.Description`, `Field.Error`) in place of Base UI's `Field.Control` —
+ * any Base UI input works with Field out of the box. When wrapped, it
+ * automatically reflects validation state via `data-valid`, `data-invalid`,
+ * `data-filled`, `data-touched`, `data-dirty`, and `data-focused` attributes
+ * set by Base UI — so the border and ring restyle themselves with no extra
+ * wiring. The same styling works standalone (unwrapped) too.
  *
  * All props are optional.
  */
