@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import { Cluster, Cover, Icon, Stack } from "@skeletal";
 import type { NotFoundRouteProps } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
+import { useEffect } from "react";
 import type { Doc } from "@/docs";
 import { DOCS, GROUP_LABELS } from "@/docs";
 import { editDistance } from "@/lib/fuzzy";
@@ -20,6 +21,21 @@ export function ComponentNotFound({ data }: NotFoundRouteProps) {
   const docId = (data as NotFoundData | undefined)?.docId;
   const suggestions = docId ? closestDocs(docId, DOCS) : [];
 
+  // Open the command palette pre-filled with the missing path so dead links
+  // turn straight into search instead of a dead end. Deferred a tick so the
+  // root's palette listener is mounted before the event fires.
+  useEffect(() => {
+    const segments = window.location.pathname.split("/").filter(Boolean);
+    const rawQuery = docId ?? segments.at(-1) ?? "";
+    const query = decodeURIComponent(rawQuery);
+    const timer = window.setTimeout(() => {
+      window.dispatchEvent(
+        new CustomEvent("skeletal:open-palette", { detail: { query } }),
+      );
+    }, 50);
+    return () => window.clearTimeout(timer);
+  }, [docId]);
+
   return (
     <Cover as="main" className="docs-main docs-404" minHeight="calc(100dvh - 3.25rem)" space="0">
       <Stack className="docs-404__inner" space="0.875rem" data-cover-center>
@@ -34,7 +50,8 @@ export function ComponentNotFound({ data }: NotFoundRouteProps) {
             </>
           ) : (
             <>The page you&apos;re looking for doesn&apos;t exist.</>
-          )}
+          )}{" "}
+          Search is open with your path pre-filled.
         </p>
 
         {suggestions.length > 0 ? (

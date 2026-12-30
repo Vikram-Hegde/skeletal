@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DocsDocIdRouteImport } from './routes/docs/$docId'
+import { Route as DocsGettingStartedRouteImport } from './routes/docs/getting-started'
+import { Route as DocsTokensRouteImport } from './routes/docs/tokens'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +24,50 @@ const DocsDocIdRoute = DocsDocIdRouteImport.update({
   path: '/docs/$docId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsGettingStartedRoute = DocsGettingStartedRouteImport.update({
+  id: '/docs/getting-started',
+  path: '/docs/getting-started',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsTokensRoute = DocsTokensRouteImport.update({
+  id: '/docs/tokens',
+  path: '/docs/tokens',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/docs/$docId': typeof DocsDocIdRoute
+  '/docs/getting-started': typeof DocsGettingStartedRoute
+  '/docs/tokens': typeof DocsTokensRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/docs/$docId': typeof DocsDocIdRoute
+  '/docs/getting-started': typeof DocsGettingStartedRoute
+  '/docs/tokens': typeof DocsTokensRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/docs/$docId': typeof DocsDocIdRoute
+  '/docs/getting-started': typeof DocsGettingStartedRoute
+  '/docs/tokens': typeof DocsTokensRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/docs/$docId'
+  fullPaths: '/' | '/docs/$docId' | '/docs/getting-started' | '/docs/tokens'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/docs/$docId'
-  id: '__root__' | '/' | '/docs/$docId'
+  to: '/' | '/docs/$docId' | '/docs/getting-started' | '/docs/tokens'
+  id:
+    '__root__' | '/' | '/docs/$docId' | '/docs/getting-started' | '/docs/tokens'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DocsDocIdRoute: typeof DocsDocIdRoute
+  DocsGettingStartedRoute: typeof DocsGettingStartedRoute
+  DocsTokensRoute: typeof DocsTokensRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +86,28 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsDocIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/getting-started': {
+      id: '/docs/getting-started'
+      path: '/docs/getting-started'
+      fullPath: '/docs/getting-started'
+      preLoaderRoute: typeof DocsGettingStartedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/tokens': {
+      id: '/docs/tokens'
+      path: '/docs/tokens'
+      fullPath: '/docs/tokens'
+      preLoaderRoute: typeof DocsTokensRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DocsDocIdRoute: DocsDocIdRoute,
+  DocsGettingStartedRoute: DocsGettingStartedRoute,
+  DocsTokensRoute: DocsTokensRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

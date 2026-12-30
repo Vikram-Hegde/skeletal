@@ -7,6 +7,7 @@ export type ThemeMode = "light" | "dark";
 interface ThemeValue {
   theme: Theme;
   effectiveTheme: ThemeMode;
+  setTheme: (theme: Theme) => void;
   toggleTheme: () => void;
 }
 
@@ -26,14 +27,12 @@ function applyTheme(theme: Theme) {
     root.classList.add(theme);
     localStorage.setItem("skeletal:theme", theme);
   } else {
-    // Two-state toggle: no stored value = follow system (Lea Verou / Josh
-    // Collinsworth — store only when explicit choice differs from system)
     localStorage.removeItem("skeletal:theme");
   }
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const [theme, setThemeState] = useState<Theme>(getInitialTheme);
   const [systemDark, setSystemDark] = useState(
     () => window.matchMedia("(prefers-color-scheme: dark)").matches,
   );
@@ -52,20 +51,20 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const systemTheme: ThemeMode = systemDark ? "dark" : "light";
   const effectiveTheme: ThemeMode = theme === "system" ? systemTheme : theme;
 
-  // Two-state toggle (Verou / Collinsworth): toggle between system and
-  // opposite-of-system. Store only when explicit choice differs from system;
-  // otherwise remove storage so site tracks OS again.
+  const setTheme = (next: Theme) => {
+    setThemeState(next);
+  };
+
   const toggleTheme = () => {
     if (theme === "system") {
-      const opposite: ThemeMode = systemTheme === "dark" ? "light" : "dark";
-      setTheme(opposite);
+      setThemeState(systemTheme === "dark" ? "light" : "dark");
     } else {
-      setTheme("system");
+      setThemeState("system");
     }
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, effectiveTheme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, effectiveTheme, setTheme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

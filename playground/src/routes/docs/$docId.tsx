@@ -1,11 +1,11 @@
-import { ArrowLeft, ArrowRight, Check, Copy } from "@phosphor-icons/react";
-import { Box, Button, Cluster, Container, Icon, Stack } from "@skeletal";
+import { ArrowLeft, ArrowRight, CaretDown, Check, Copy } from "@phosphor-icons/react";
+import { Box, Button, Cluster, Container, Icon, Menu, Stack } from "@skeletal";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { tokenize } from "rangi";
-import { githubDark, githubLight } from "rangi/themes";
 import { useEffect, useMemo, useState } from "react";
 import type { Doc, Example } from "@/docs";
 import { DOCS } from "@/docs";
+import { CodeBlock, HighlightedTokens, copyText } from "@/docs/code";
+import { docMarkdownPath, docToMarkdown, siteUrl } from "@/docs/markdown";
 import { ComponentNotFound } from "@/docs/not-found";
 import type { ThemeMode } from "@/theme";
 import { useTheme } from "@/theme";
@@ -116,9 +116,12 @@ function DocPage() {
         style={{ marginInline: 0, viewTransitionName: `comp-card-${doc.id}` }}
       >
         <Stack space="2rem">
-          <Stack space="0.25rem">
-            <h1 className="docs-page__title">{doc.name}</h1>
-            <p className="docs-page__blurb">{doc.blurb}</p>
+          <Stack space="0.75rem">
+            <Stack space="0.25rem">
+              <h1 className="docs-page__title">{doc.name}</h1>
+              <p className="docs-page__blurb">{doc.blurb}</p>
+            </Stack>
+            <PageActions doc={doc} />
           </Stack>
 
           <Stack space="1.5rem">
@@ -257,68 +260,54 @@ function ExampleBlock({ example, theme }: { example: Example; theme: ThemeMode }
   );
 }
 
-function CodeBlock({ code, theme }: { code: string; theme: ThemeMode }) {
+function PageActions({ doc }: { doc: Doc }) {
   const [copied, setCopied] = useState(false);
+  const markdown = docToMarkdown(doc as Parameters<typeof docToMarkdown>[0]);
+  const base = import.meta.env.BASE_URL.endsWith("/")
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
+  const href = `${base}${docMarkdownPath(doc.id)}`;
+  const mdUrl = `${siteUrl()}${docMarkdownPath(doc.id)}`;
+  const prompt = `Read ${mdUrl} and use it to answer questions about the Skeletal ${doc.name} component.`;
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-    } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = code;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      textarea.remove();
-    }
+  const copyPage = async () => {
+    await copyText(markdown);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };
 
+  const open = (url: string) => {
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+
   return (
-    <Box className="docs-code" background="var(--docs-code-bg)" padding="0">
-      <HighlightedCode code={code} theme={theme} />
-      <Button className="docs-copy" variant="ghost" size="sm" onClick={copy} aria-label="Copy code">
+    <Cluster space="0.375rem" align="center">
+      <Button variant="outline" size="sm" onClick={copyPage}>
         <Icon name={copied ? Check : Copy} size={14} />
-        {copied ? "Copied" : "Copy"}
+        {copied ? "Copied page" : "Copy page"}
       </Button>
-    </Box>
+      <Menu.Root>
+        <Menu.Trigger
+          variant="outline"
+          size="sm"
+          aria-label="More page actions"
+        >
+          <Icon name={CaretDown} size={14} />
+        </Menu.Trigger>
+        <Menu.Portal>
+          <Menu.Positioner sideOffset={6} align="end">
+            <Menu.Popup>
+              <Menu.Item onClick={() => open(href)}>View as Markdown</Menu.Item>
+              <Menu.Item onClick={() => open(`https://chatgpt.com/?q=${encodeURIComponent(prompt)}`)}>
+                Open in ChatGPT
+              </Menu.Item>
+              <Menu.Item onClick={() => open(`https://claude.ai/new?q=${encodeURIComponent(prompt)}`)}>
+                Open in Claude
+              </Menu.Item>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.Root>
+    </Cluster>
   );
-}
-
-function HighlightedCode({ code, theme }: { code: string; theme: ThemeMode }) {
-  return (
-    <pre>
-      <code>
-        <HighlightedTokens code={code} lang="tsx" theme={theme} />
-      </code>
-    </pre>
-  );
-}
-
-function HighlightedTokens({
-  code,
-  theme,
-  lang = "ts",
-}: {
-  code: string;
-  theme: ThemeMode;
-  lang?: string;
-}) {
-  const palette = theme === "dark" ? githubDark : githubLight;
-  const tokens = useMemo(() => tokenize(code, { lang }), [code, lang]);
-  const spans = useMemo(() => {
-    let offset = 0;
-    return tokens.map((token) => {
-      const start = offset;
-      offset += token.text.length;
-      const color = token.type ? palette.tokens[token.type] : undefined;
-      return (
-        <span key={start} style={color ? { color } : undefined}>
-          {token.text}
-        </span>
-      );
-    });
-  }, [tokens, palette]);
-  return <>{spans}</>;
 }

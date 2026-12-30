@@ -9,8 +9,23 @@ import { Button, Drawer, Icon, Input, ScrollArea, Stack } from "@skeletal";
 import { useEffect, useMemo, useState } from "react";
 import { TOKENS, TOKEN_GROUPS } from "./tokens";
 
-// Dev-only guard: do not bundle/expose in production.
-const isDev = import.meta.env.DEV;
+const STORAGE_KEY = "skeletal:themer";
+
+function readStoredOverrides(): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    return Object.fromEntries(
+      Object.entries(parsed).filter(
+        ([key, value]) => typeof key === "string" && typeof value === "string",
+      ),
+    );
+  } catch {
+    return {};
+  }
+}
 
 function applyToken(name: string, value: string) {
   if (value.trim() === "") {
@@ -69,21 +84,25 @@ function getPickerHex(tokenName: string, overrideValue: string): string {
 }
 
 export function ThemerDrawer() {
-  if (!isDev) return null;
-  return <ThemerDrawerInner />;
-}
-
-function ThemerDrawerInner() {
   const [open, setOpen] = useState(false);
-  const [overrides, setOverrides] = useState<Record<string, string>>({});
+  const [overrides, setOverrides] = useState<Record<string, string>>(readStoredOverrides);
   const [copied, setCopied] = useState(false);
   const [radiusValue, setRadiusValue] = useState<string>("");
 
-  // Apply live to :root whenever overrides change.
+  // Apply live to :root whenever overrides change and persist them locally.
   useEffect(() => {
     for (const token of TOKENS) {
       const v = overrides[token.name];
       if (v !== undefined) applyToken(token.name, v);
+    }
+    try {
+      if (Object.keys(overrides).length === 0) {
+        localStorage.removeItem(STORAGE_KEY);
+      } else {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides));
+      }
+    } catch {
+      /* storage unavailable — in-memory overrides still work */
     }
   }, [overrides]);
 
@@ -185,20 +204,6 @@ function ThemerDrawerInner() {
                   >
                     <Icon name={PaintRoller} size={16} />
                     Themer
-                    <span
-                      style={{
-                        fontSize: "0.6875rem",
-                        fontWeight: 600,
-                        letterSpacing: "0.06em",
-                        textTransform: "uppercase",
-                        color: "var(--sk-muted-foreground)",
-                        border: "1px solid var(--sk-border)",
-                        padding: "0.125rem 0.375rem",
-                        borderRadius: "var(--sk-radius)",
-                      }}
-                    >
-                      DEV ONLY
-                    </span>
                   </Drawer.Title>
                   <p
                     style={{
@@ -208,8 +213,8 @@ function ThemerDrawerInner() {
                       lineHeight: 1.4,
                     }}
                   >
-                    Live-edit <code> --sk-*</code> tokens. Overrides are applied to{" "}
-                    <code>:root</code> and reset on reload.
+                    Live-edit <code> --sk-*</code> tokens. Overrides apply to{" "}
+                    <code>:root</code> and persist in this browser — copy the CSS to keep them.
                   </p>
                 </div>
                 <Drawer.Close
@@ -526,7 +531,7 @@ function ThemerDrawerInner() {
                     marginRight: "auto",
                   }}
                 >
-                  Changes are live but not persisted.
+                  Changes persist in this browser.
                 </span>
                 <Drawer.Close>Done</Drawer.Close>
               </Drawer.Footer>

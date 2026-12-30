@@ -11,7 +11,7 @@ import { ScrollAreaViewport } from "./scroll-area-viewport";
  * override, and ref works as documented.
  *
  * ```tsx
- * import { ScrollArea } from '@project-backbone/skeletal'
+ * import { ScrollArea } from '@vikram-hegde/skeletal'
  *
  * <ScrollArea.Root style={{ height: 200 }}>
  *   <ScrollArea.Viewport fade>

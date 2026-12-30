@@ -8,3 +8,6 @@ test-results
 .tanstack
 playground/src/docs/generated
 .wrangler
+playground/public/docs
+playground/public/llms.txt
+playground/public/llms-full.txt

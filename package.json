@@ -19,10 +19,10 @@
   "scripts": {
     "gen:docs": "tsx scripts/gen-docs-api.mts",
     "build": "pnpm run css:types && tsdown",
-    "build:docs": "pnpm run gen:docs && vite build && node scripts/gh-pages-spa.mjs",
+    "build:docs": "pnpm run gen:docs && pnpm run gen:llms && vite build && node scripts/gh-pages-spa.mjs",
     "preview:docs": "vite preview",
     "dev": "tsdown --watch",
-    "play": "pnpm run gen:docs && vite",
+    "play": "pnpm run gen:docs && pnpm run gen:llms && vite",
     "test": "vitest --project unit --project visual --passWithNoTests",
     "test:unit": "vitest --project unit --passWithNoTests",
     "test:visual": "docker compose up -d playwright && node scripts/wait-for-playwright.mjs && PLAYWRIGHT_WS_ENDPOINT=ws://127.0.0.1:6677/ vitest --project visual",
@@ -31,7 +31,8 @@
     "css:types": "tcm -p '**/*.module.css' src",
     "css:types:watch": "tcm -p '**/*.module.css' src --watch",
     "release": "bumpp",
-    "prepublishOnly": "pnpm run build"
+    "prepublishOnly": "pnpm run build",
+    "gen:llms": "tsx scripts/gen-llms.mts"
   },
   "peerDependencies": {
     "@phosphor-icons/react": "^2.1.0",

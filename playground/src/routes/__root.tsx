@@ -1,8 +1,19 @@
-import { House, List, MagnifyingGlass, Moon, Sun, X } from "@phosphor-icons/react";
-import { Badge, Button, CommandPalette, Drawer, Icon, ScrollArea, Sidebar, Stack } from "@skeletal";
-import { createRootRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
+import {
+  Check,
+  House,
+  List,
+  MagnifyingGlass,
+  Monitor,
+  Moon,
+  Sun,
+  X,
+} from "@phosphor-icons/react";
+import { Badge, Button, CommandPalette, Drawer, Icon, Menu, ScrollArea, Sidebar, Stack } from "@skeletal";
+import { createRootRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { DOC_GROUPS, DOCS } from "@/docs";
+import { copyText } from "@/docs/code";
+import { docToMarkdown } from "@/docs/markdown";
 import { ComponentNotFound } from "@/docs/not-found";
 import { fuzzyMatch } from "@/lib/fuzzy";
 import { ThemerDrawer } from "@/themer/ThemerDrawer";
@@ -10,6 +21,11 @@ import { useTheme } from "@/theme";
 import pkg from "../../../package.json";
 
 const THEME_ICONS = { light: Sun, dark: Moon } as const;
+const THEME_OPTIONS = [
+  { value: "light", label: "Light", icon: Sun },
+  { value: "dark", label: "Dark", icon: Moon },
+  { value: "system", label: "System", icon: Monitor },
+] as const;
 
 interface Command {
   id: string;
@@ -23,8 +39,9 @@ interface CommandGroup {
   items: Command[];
 }
 
-const GITHUB_URL = "https://github.com/someGoodBits/project-backbone";
-const NPM_URL = "https://www.npmjs.com/package/@project-backbone/skeletal";
+const GITHUB_URL = "https://github.com/Vikram-Hegde/skeletal";
+const NPM_URL = "https://www.npmjs.com/package/@vikram-hegde/skeletal";
+const RELEASES_URL = `${GITHUB_URL}/releases`;
 
 export const Route = createRootRoute({
   notFoundComponent: ComponentNotFound,
@@ -56,6 +73,30 @@ function DocsNav({ className, onNavigate }: { className?: string; onNavigate?: (
           Home
         </Link>
       </Stack>
+      <Stack space="0.5rem">
+        <p className="docs-nav-title">Start here</p>
+        <Stack space="0.125rem">
+          <Link
+            to="/docs/getting-started"
+            className="docs-nav-link"
+            activeProps={{ "data-active": "true" }}
+            onClick={onNavigate}
+          >
+            Getting started
+          </Link>
+          <Link
+            to="/docs/tokens"
+            className="docs-nav-link"
+            activeProps={{ "data-active": "true" }}
+            onClick={onNavigate}
+          >
+            Tokens
+          </Link>
+          <a className="docs-nav-link" href={RELEASES_URL} target="_blank" rel="noreferrer">
+            Changelog
+          </a>
+        </Stack>
+      </Stack>
       {DOC_GROUPS.map((group) => (
         <Stack space="0.5rem" key={group.label}>
           <p className="docs-nav-title">{group.label}</p>
@@ -81,11 +122,18 @@ function DocsNav({ className, onNavigate }: { className?: string; onNavigate?: (
 }
 
 function RootComponent() {
-  const { effectiveTheme, toggleTheme } = useTheme();
+  const { theme, effectiveTheme, setTheme, toggleTheme } = useTheme();
   const navigate = useNavigate();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteQuery, setPaletteQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const currentDoc = useMemo(() => {
+    const match = pathname.match(/\/docs\/([^/]+)\/?$/);
+    if (!match?.[1]) return undefined;
+    return DOCS.find((doc) => doc.id === match[1]);
+  }, [pathname]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -95,8 +143,17 @@ function RootComponent() {
         setPaletteOpen(true);
       }
     };
+    const onOpenPalette = (event: Event) => {
+      const detail = (event as CustomEvent<{ query?: string } | undefined>).detail;
+      setPaletteQuery(detail?.query ?? "");
+      setPaletteOpen(true);
+    };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("skeletal:open-palette", onOpenPalette);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("skeletal:open-palette", onOpenPalette);
+    };
   }, []);
 
   const commands = useMemo<CommandGroup[]>(
@@ -113,6 +170,19 @@ function RootComponent() {
               toggleTheme();
             },
           },
+          ...(currentDoc
+            ? [
+                {
+                  id: "copy-page-markdown",
+                  label: "Copy page as Markdown",
+                  group: "Actions",
+                  action: () => {
+                    setPaletteOpen(false);
+                    void copyText(docToMarkdown(currentDoc));
+                  },
+                },
+              ]
+            : []),
         ],
       },
       {
@@ -127,7 +197,7 @@ function RootComponent() {
         ],
       },
     ],
-    [effectiveTheme, toggleTheme],
+    [currentDoc, effectiveTheme, toggleTheme],
   );
 
   const filterCommand = useMemo(
@@ -186,14 +256,28 @@ function RootComponent() {
         </button>
         <div className="docs-header__actions">
           <ThemerDrawer />
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${effectiveTheme === "dark" ? "light" : "dark"} theme (currently ${effectiveTheme})`}
-          >
-            <Icon name={THEME_ICONS[effectiveTheme]} size={15} />
-          </Button>
+          <Menu.Root>
+            <Menu.Trigger
+              variant="ghost"
+              size="sm"
+              aria-label={`Theme: ${theme}. Choose light, dark, or system`}
+            >
+              <Icon name={THEME_ICONS[effectiveTheme]} size={15} />
+            </Menu.Trigger>
+            <Menu.Portal>
+              <Menu.Positioner align="end" sideOffset={6}>
+                <Menu.Popup>
+                  {THEME_OPTIONS.map((option) => (
+                    <Menu.Item key={option.value} onClick={() => setTheme(option.value)}>
+                      <Icon name={option.icon} size={14} />
+                      {option.label}
+                      {theme === option.value ? <Icon name={Check} size={14} /> : null}
+                    </Menu.Item>
+                  ))}
+                </Menu.Popup>
+              </Menu.Positioner>
+            </Menu.Portal>
+          </Menu.Root>
         </div>
       </header>
 
@@ -214,7 +298,7 @@ function RootComponent() {
               <strong>Skeletal</strong>
               <Badge variant="outline">v{pkg.version}</Badge>
             </p>
-            <p className="docs-sidebar__pkg-name">@project-backbone/skeletal</p>
+            <p className="docs-sidebar__pkg-name">{pkg.name}</p>
             <p className="docs-sidebar__links">
               <a className="docs-sidebar__link" href={GITHUB_URL} target="_blank" rel="noreferrer">
                 GitHub
@@ -222,6 +306,29 @@ function RootComponent() {
               <span aria-hidden="true">·</span>
               <a className="docs-sidebar__link" href={NPM_URL} target="_blank" rel="noreferrer">
                 npm
+              </a>
+              <span aria-hidden="true">·</span>
+              <a className="docs-sidebar__link" href={RELEASES_URL} target="_blank" rel="noreferrer">
+                Changelog
+              </a>
+            </p>
+            <p className="docs-sidebar__links">
+              <a
+                className="docs-sidebar__link"
+                href={`${import.meta.env.BASE_URL}llms.txt`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                llms.txt
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                className="docs-sidebar__link"
+                href={`${import.meta.env.BASE_URL}llms-full.txt`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Full docs for LLMs
               </a>
             </p>
           </footer>
@@ -270,7 +377,6 @@ function RootComponent() {
         open={paletteOpen}
         onOpenChange={(open) => {
           setPaletteOpen(open);
-          if (open) setPaletteQuery("");
         }}
         items={commands}
         value={paletteQuery}
