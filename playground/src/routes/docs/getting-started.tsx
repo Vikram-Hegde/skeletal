@@ -88,16 +88,29 @@ function GettingStartedPage() {
 
           <section className="docs-section" id="sec-next">
             <h2 className="docs-section__title">Next steps</h2>
-            <Stack space="0.5rem">
-              <Link to="/docs/$docId" params={{ docId: "button" }} className="docs-next-link">
-                Browse all components
-                <Icon name={ArrowRight} size={14} />
+            <nav className="docs-pagination" aria-label="Next steps">
+              <Link
+                to="/docs/$docId"
+                params={{ docId: "button" }}
+                className="docs-pagination__item"
+              >
+                <span className="docs-pagination__label">
+                  Components
+                  <Icon name={ArrowRight} size={13} />
+                </span>
+                <span className="docs-pagination__name">Browse all components</span>
               </Link>
-              <Link to="/docs/tokens" className="docs-next-link">
-                Explore design tokens
-                <Icon name={ArrowRight} size={14} />
+              <Link
+                to="/docs/tokens"
+                className="docs-pagination__item docs-pagination__item--next"
+              >
+                <span className="docs-pagination__label">
+                  Reference
+                  <Icon name={ArrowRight} size={13} />
+                </span>
+                <span className="docs-pagination__name">Explore design tokens</span>
               </Link>
-            </Stack>
+            </nav>
           </section>
         </Stack>
       </Container>
